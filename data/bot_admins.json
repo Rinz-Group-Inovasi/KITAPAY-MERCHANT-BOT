@@ -1,0 +1,70 @@
+{
+  "1a191778-415b-41e8-a532-b71ba0ce909b": [
+    {
+      "id": "adm_default_1a191778",
+      "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+      "name": "Admin Utama",
+      "phone": "6285282695970",
+      "role": "general",
+      "role_label": "Admin Umum / Kasir",
+      "description": "Penanggung jawab utama & notifikasi pesanan",
+      "is_active": true,
+      "auto_notify": true,
+      "created_at": "2026-11-21T23:45:02.983Z"
+    },
+    {
+      "id": "adm_1795304720176_tq5v",
+      "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+      "name": "Dafa (Tim Desain)",
+      "phone": "6285282695970",
+      "role": "service",
+      "role_label": "Tim Desain & Jasa",
+      "description": "Spesialis desain logo, revisi konsep visual & mockup",
+      "is_active": true,
+      "auto_notify": true,
+      "created_at": "2026-11-21T23:45:20.176Z"
+    }
+  ],
+  "28a03841-900d-4abe-8d7d-9bdd09811293": [
+    {
+      "id": "adm_default_28a03841",
+      "merchant_id": "28a03841-900d-4abe-8d7d-9bdd09811293",
+      "name": "Admin Utama",
+      "phone": "6285282695970",
+      "role": "general",
+      "role_label": "Admin Umum / Kasir",
+      "description": "Penanggung jawab utama & notifikasi pesanan",
+      "is_active": true,
+      "auto_notify": true,
+      "created_at": "2026-12-04T10:40:53.311Z"
+    }
+  ],
+  "253f3e50-7af3-4c64-a60d-6ea55d2c6160": [
+    {
+      "id": "adm_default_253f3e50",
+      "merchant_id": "253f3e50-7af3-4c64-a60d-6ea55d2c6160",
+      "name": "Admin Utama",
+      "phone": "6285282695970",
+      "role": "general",
+      "role_label": "Admin Umum / Kasir",
+      "description": "Penanggung jawab utama & notifikasi pesanan",
+      "is_active": true,
+      "auto_notify": true,
+      "created_at": "2026-12-05T04:00:54.739Z"
+    }
+  ],
+  "_verify_test": [
+    {
+      "id": "adm_default__verify_",
+      "merchant_id": "_verify_test",
+      "name": "Admin Utama",
+      "phone": "6285282695970",
+      "role": "general",
+      "role_label": "Admin Umum / Kasir",
+      "description": "Penanggung jawab utama & notifikasi pesanan",
+      "is_active": true,
+      "auto_notify": true,
+      "created_at": "2026-12-05T05:00:00.114Z"
+    }
+  ]
+}

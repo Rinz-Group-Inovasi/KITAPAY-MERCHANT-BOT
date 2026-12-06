@@ -1,0 +1,492 @@
+{
+  "INV-21860288": {
+    "merchant_id": "7846095c-66ce-4545-8a78-1eb5f5eb014f",
+    "invoice_code": "INV-21860288",
+    "customer_phone": "6281299998888",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1795221707654",
+        "code": "NETFLIX1",
+        "name": "Netflix 1 Bulan Premium",
+        "price": 35000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 35000
+      }
+    ],
+    "total_amount": 35000,
+    "status": "UNPAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795221860311",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T00:44:20.334Z",
+    "updated_at": "2026-11-21T00:44:20.334Z",
+    "id": "ord_1795221860334"
+  },
+  "INV-21940528": {
+    "merchant_id": "7846095c-66ce-4545-8a78-1eb5f5eb014f",
+    "invoice_code": "INV-21940528",
+    "customer_phone": "6281299998888",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1795221707650",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 15000,
+    "status": "UNPAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795221940552",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T00:45:40.558Z",
+    "updated_at": "2026-11-21T00:45:40.558Z",
+    "id": "ord_1795221940558"
+  },
+  "INV-21942643": {
+    "merchant_id": "7846095c-66ce-4545-8a78-1eb5f5eb014f",
+    "invoice_code": "INV-21942643",
+    "customer_phone": "6281299998888",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1795221707654",
+        "code": "NETFLIX1",
+        "name": "Netflix 1 Bulan Premium",
+        "price": 35000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 35000
+      }
+    ],
+    "total_amount": 35000,
+    "status": "UNPAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795221942649",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T00:45:42.650Z",
+    "updated_at": "2026-11-21T00:45:42.650Z",
+    "id": "ord_1795221942650"
+  },
+  "INV-21961698": {
+    "merchant_id": "7846095c-66ce-4545-8a78-1eb5f5eb014f",
+    "invoice_code": "INV-21961698",
+    "customer_phone": "6281299998888",
+    "customer_name": "Pelanggan",
+    "shipping_address": "Nama: Toko Berkah. Desain logo minimalis warna hijau tosca bertema kuliner sehat.",
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1795221707657",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 50000,
+    "status": "UNPAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795221961721",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T00:46:01.725Z",
+    "updated_at": "2026-11-21T00:46:01.725Z",
+    "id": "ord_1795221961725"
+  },
+  "INV-24306569": {
+    "merchant_id": "7846095c-66ce-4545-8a78-1eb5f5eb014f",
+    "invoice_code": "INV-24306569",
+    "customer_phone": "6281299998888",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1795221707650",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 15000,
+    "status": "UNPAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795224306577",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T01:25:06.597Z",
+    "updated_at": "2026-11-21T01:25:06.597Z",
+    "id": "ord_1795224306597"
+  },
+  "INV-30617688": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-30617688",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_2",
+        "code": "NETFLIX1",
+        "name": "Netflix 1 Bulan Premium",
+        "price": 35000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 35000
+      }
+    ],
+    "total_amount": 35000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795230617696",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T03:10:17.697Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795230617697"
+  },
+  "INV-37474740": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-37474740",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": "Desain logo gimana",
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 50000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795237474760",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T05:04:34.761Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795237474761"
+  },
+  "INV-37502558": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-37502558",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": "Logo Coffee Shop warna coklat minimalis",
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 50000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795237502563",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T05:05:02.564Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795237502564"
+  },
+  "INV-38695499": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-38695499",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": "halo",
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 50000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795238695512",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T05:24:55.513Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795238695513"
+  },
+  "INV-40038656": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-40038656",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 15000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795240038662",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T05:47:18.663Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795240038663"
+  },
+  "INV-40871499": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-40871499",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 15000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795240871506",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T06:01:11.507Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795240871507"
+  },
+  "INV-42185206": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-42185206",
+    "customer_phone": "6285282695970",
+    "customer_name": "Pelanggan",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 16500,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "d93ed154-5341-43ea-95fe-dada0fb63b3b",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T06:23:07.958Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795242187959"
+  },
+  "INV-60124511": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-60124511",
+    "customer_phone": "628999888777",
+    "customer_name": "Daffa",
+    "shipping_address": null,
+    "order_notes": null,
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 16500,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "2c885f46-7d40-4dca-96e1-46e11ece9ab2",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T11:22:15.062Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795260135062"
+  },
+  "INV-63240619": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-63240619",
+    "customer_phone": "628777666555",
+    "customer_name": "Daffa",
+    "shipping_address": null,
+    "order_notes": "daffa@gmail.com",
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 15000,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "sim_1795263259310",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T12:14:19.315Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795263259315"
+  },
+  "INV-67360500": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-67360500",
+    "customer_phone": "6285282695970",
+    "customer_name": "Daffa",
+    "shipping_address": null,
+    "order_notes": "daffa@gmail.com",
+    "items": [
+      {
+        "product_id": "prod_1a_1",
+        "code": "CANVA1",
+        "name": "Canva Pro 1 Bulan",
+        "price": 15000,
+        "qty": 1,
+        "type": "digital",
+        "subtotal": 15000
+      }
+    ],
+    "total_amount": 16500,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "5c6e15e8-c0ba-4c91-aaba-d5a39c12799e",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T13:22:44.248Z",
+    "updated_at": "2026-11-21T21:17:33.115Z",
+    "id": "ord_1795267364248"
+  },
+  "INV-92987384": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-92987384",
+    "customer_phone": "6285282695970",
+    "customer_name": "Laksmana",
+    "shipping_address": null,
+    "order_notes": "Desain logo kafe tema aesthetic gaya Gen Z",
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 51500,
+    "status": "EXPIRED",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "61e222c9-5661-450d-9142-3f910531efbc",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T20:29:48.135Z",
+    "updated_at": "2026-11-21T21:30:23.098Z",
+    "id": "ord_1795292988135"
+  },
+  "INV-98595921": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-98595921",
+    "customer_phone": "6285282695970",
+    "customer_name": "Laksmana",
+    "shipping_address": null,
+    "order_notes": "saya mau desain logo buat cafe yang aesthetic",
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 51500,
+    "status": "PAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "2a755297-e285-4f09-a3c4-9d903b499fae",
+    "qr_string": "00020101021226550012COM.DOKU.WWW011893600899000010174902061017490303UKE51440014ID.CO.QRIS.WWW0215ID10265697863570303UKE520450455303360540851500.005802ID5908KitaAtur6006BEKASI61051714262400703A015029KP-1A191778-1795298597114-2596304828F",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T22:03:17.401Z",
+    "updated_at": "2026-11-21T22:04:19.921Z",
+    "id": "ord_1795298597401",
+    "paid_at": "2026-11-21T22:04:19.921Z"
+  },
+  "INV-01363800": {
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "invoice_code": "INV-01363800",
+    "customer_phone": "6285282695970",
+    "customer_name": "Laksmana",
+    "shipping_address": null,
+    "order_notes": "Konsep kafe yang Gen Z gitu",
+    "items": [
+      {
+        "product_id": "prod_1a_3",
+        "code": "LOGO01",
+        "name": "Desain Logo Brand UMKM",
+        "price": 50000,
+        "qty": 1,
+        "type": "service",
+        "subtotal": 50000
+      }
+    ],
+    "total_amount": 51500,
+    "status": "PAID",
+    "payment_method": "QRIS",
+    "kitapay_transaction_id": "6f79cff7-e4db-4e11-ba23-126cf929d688",
+    "qr_string": "00020101021226550012COM.DOKU.WWW011893600899000010174902061017490303UKE51440014ID.CO.QRIS.WWW0215ID10265697863570303UKE520450455303360540851500.005802ID5908KitaAtur6006BEKASI61051714262400703A015029KP-1A191778-1795301364853-2106304A55B",
+    "digital_delivered": false,
+    "created_at": "2026-11-21T22:49:25.135Z",
+    "updated_at": "2026-11-21T22:50:42.563Z",
+    "id": "ord_1795301365135",
+    "paid_at": "2026-11-21T22:50:42.563Z"
+  }
+}

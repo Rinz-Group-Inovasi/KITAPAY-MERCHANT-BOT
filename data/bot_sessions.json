@@ -1,0 +1,18 @@
+{
+  "1a191778-415b-41e8-a532-b71ba0ce909b": {
+    "phone_number": "6281219363321",
+    "qr_code": null,
+    "pairing_code": null,
+    "status": "CONNECTED",
+    "merchant_id": "1a191778-415b-41e8-a532-b71ba0ce909b",
+    "updated_at": "2026-12-06T03:50:52.021Z"
+  },
+  "_verify_test": {
+    "qr_code": null,
+    "pairing_code": null,
+    "status": "DISCONNECTED",
+    "merchant_id": "_verify_test",
+    "updated_at": "2026-12-05T05:00:04.856Z",
+    "phone_number": "6281219363321"
+  }
+}

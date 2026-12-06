@@ -1,0 +1,20 @@
+{
+  "1a191778-415b-41e8-a532-b71ba0ce909b:6285282695970": {
+    "session_key": "1a191778-415b-41e8-a532-b71ba0ce909b:6285282695970",
+    "current_step": "IDLE",
+    "temp_data": {},
+    "updated_at": "2026-11-21T22:49:23.798Z"
+  },
+  "1a191778-415b-41e8-a532-b71ba0ce909b:628999888777": {
+    "session_key": "1a191778-415b-41e8-a532-b71ba0ce909b:628999888777",
+    "current_step": "IDLE",
+    "temp_data": {},
+    "updated_at": "2026-11-21T11:22:04.510Z"
+  },
+  "1a191778-415b-41e8-a532-b71ba0ce909b:628777666555": {
+    "session_key": "1a191778-415b-41e8-a532-b71ba0ce909b:628777666555",
+    "current_step": "IDLE",
+    "temp_data": {},
+    "updated_at": "2026-11-21T12:14:00.618Z"
+  }
+}
