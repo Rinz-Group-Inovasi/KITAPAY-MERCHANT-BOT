@@ -56,7 +56,14 @@ router.post('/kitapay', async (req, res) => {
  */
 router.post('/simulate', async (req, res) => {
     try {
-        const { invoiceCode, merchantId: reqMerchantId } = req.body;
+        const { invoiceCode, merchantId: reqMerchantId, isSandbox, env } = req.body || {};
+
+        // > Simulasi Webhook Hanya Diizinkan pada Mode Sandbox
+        if (isSandbox !== true && env !== 'sandbox') {
+            return res.status(403).json({
+                error: 'Simulasi webhook hanya dapat dilakukan dalam mode Sandbox.'
+            });
+        }
 
         if (!invoiceCode) {
             return res.status(400).json({ error: 'invoiceCode wajib diisi untuk simulasi.' });
