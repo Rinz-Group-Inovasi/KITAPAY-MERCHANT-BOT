@@ -109,28 +109,44 @@ class ProductRepository {
         return payload;
     }
 
-    async deleteProduct(merchantId, productId) {
+    async deleteProduct(merchantId, productId, productCode) {
+        const cleanId = String(productId || '').trim();
+        const cleanCode = String(productCode || '').trim();
+
         if (isConfigured()) {
             try {
-                const isUuid = productId.length === 36 && productId.includes('-');
+                const isUuid = cleanId.length === 36 && cleanId.includes('-');
                 let query = supabase
                     .from('bot_products')
                     .update({ is_active: false })
                     .eq('merchant_id', merchantId);
 
                 if (isUuid) {
-                    query = query.eq('id', productId);
+                    query = query.eq('id', cleanId);
                 } else {
-                    query = query.ilike('code', productId.trim());
+                    query = query.ilike('code', cleanCode || cleanId);
                 }
 
                 const { error } = await query;
-                if (!error) return true;
-            } catch (e) {}
+                if (error) {
+                    console.error('[ProductRepo] Error deleteProduct:', error.message);
+                }
+            } catch (e) {
+                console.warn('[ProductRepo] Timeout / fetch failed saat deleteProduct:', e.message);
+            }
         }
 
-        let list = localProducts.get(merchantId) || [];
-        localProducts.set(merchantId, list.filter(p => p.id !== productId && p.code.toLowerCase() !== productId.toLowerCase()));
+        const list = localProducts.get(merchantId) || [];
+        const targetLower = cleanId.toLowerCase();
+        const codeLower = cleanCode.toLowerCase();
+        localProducts.set(
+            merchantId,
+            list.filter((p) => {
+                const pId = String(p.id || '').toLowerCase();
+                const pCode = String(p.code || '').toLowerCase();
+                return pId !== targetLower && pCode !== targetLower && (!codeLower || pCode !== codeLower);
+            })
+        );
         persistLocalProducts();
         return true;
     }

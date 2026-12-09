@@ -51,7 +51,8 @@ router.post('/:merchantId', async (req, res) => {
 router.delete('/:merchantId/:productId', async (req, res) => {
     try {
         const { merchantId, productId } = req.params;
-        await productRepo.deleteProduct(merchantId, productId);
+        const { code } = req.query;
+        await productRepo.deleteProduct(merchantId, productId, code);
         return res.json({ success: true, message: 'Produk berhasil dihapus.' });
     } catch (err) {
         return res.status(500).json({ error: err.message });
