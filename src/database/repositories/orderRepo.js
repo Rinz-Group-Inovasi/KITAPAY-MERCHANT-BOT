@@ -49,17 +49,24 @@ class OrderRepository {
 
         if (isConfigured()) {
             try {
+                // > Hilangkan qr_string karena kolom tidak ada di tabel bot_orders Supabase
+                const { qr_string: _ignoredQr, ...supabasePayload } = payload;
                 const { data, error } = await supabase
                     .from('bot_orders')
-                    .insert(payload)
+                    .insert(supabasePayload)
                     .select()
                     .single();
-                if (data) {
-                    localOrders.set(payload.invoice_code, data);
+                if (error) {
+                    console.error('[OrderRepo] Error createOrder:', error.message);
+                } else if (data) {
+                    const merged = payload.qr_string ? { ...data, qr_string: payload.qr_string } : data;
+                    localOrders.set(payload.invoice_code, merged);
                     persistLocalOrders();
-                    return data;
+                    return merged;
                 }
-            } catch (err) {}
+            } catch (err) {
+                console.warn('[OrderRepo] Exception createOrder:', err.message);
+            }
         }
 
         payload.id = 'ord_' + Date.now();
@@ -116,6 +123,13 @@ class OrderRepository {
             persistLocalOrders();
         }
 
+        const mergedByInvoice = new Map();
+        for (const ord of localOrders.values()) {
+            if (ord.merchant_id === merchantId) {
+                mergedByInvoice.set(ord.invoice_code, checkOrderExpiry(ord));
+            }
+        }
+
         if (isConfigured()) {
             try {
                 const { data, error } = await supabase
@@ -125,38 +139,51 @@ class OrderRepository {
                     .order('created_at', { ascending: false })
                     .limit(limit);
 
-                if (!error && data && data.length > 0) {
-                    return data.map(d => checkOrderExpiry(d));
+                if (error) {
+                    console.error('[OrderRepo] Error getOrdersByMerchant:', error.message);
+                } else if (Array.isArray(data)) {
+                    for (const row of data) {
+                        mergedByInvoice.set(row.invoice_code, checkOrderExpiry(row));
+                    }
                 }
-            } catch (err) {}
+            } catch (err) {
+                console.warn('[OrderRepo] Exception getOrdersByMerchant:', err.message);
+            }
         }
 
-        const all = Array.from(localOrders.values());
-        return all
-            .filter(o => o.merchant_id === merchantId)
-            .map(o => checkOrderExpiry(o))
+        return Array.from(mergedByInvoice.values())
             .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
             .slice(0, limit);
     }
 
     async getOrdersByCustomer(merchantId, customerPhone) {
         const cleanPhone = (customerPhone || '').replace(/\D/g, '');
+        const mergedByInvoice = new Map();
+        for (const ord of localOrders.values()) {
+            if (ord.merchant_id === merchantId && (ord.customer_phone || '').includes(cleanPhone.slice(-8))) {
+                mergedByInvoice.set(ord.invoice_code, checkOrderExpiry(ord));
+            }
+        }
+
         if (isConfigured()) {
             try {
-                const { data } = await supabase
+                const { data, error } = await supabase
                     .from('bot_orders')
                     .select('*')
                     .eq('merchant_id', merchantId)
                     .ilike('customer_phone', `%${cleanPhone.slice(-8)}%`)
                     .order('created_at', { ascending: false });
-                if (data && data.length > 0) return data.map(d => checkOrderExpiry(d));
+                if (error) {
+                    console.error('[OrderRepo] Error getOrdersByCustomer:', error.message);
+                } else if (Array.isArray(data)) {
+                    for (const row of data) {
+                        mergedByInvoice.set(row.invoice_code, checkOrderExpiry(row));
+                    }
+                }
             } catch (err) {}
         }
 
-        const all = Array.from(localOrders.values());
-        return all
-            .filter(o => o.merchant_id === merchantId && (o.customer_phone || '').includes(cleanPhone.slice(-8)))
-            .map(o => checkOrderExpiry(o))
+        return Array.from(mergedByInvoice.values())
             .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     }
 
@@ -169,13 +196,16 @@ class OrderRepository {
 
         if (isConfigured()) {
             try {
-                const { data } = await supabase
+                const { qr_string: _ignoredQr, ...supabaseUpdatePayload } = updatePayload;
+                const { data, error } = await supabase
                     .from('bot_orders')
-                    .update(updatePayload)
+                    .update(supabaseUpdatePayload)
                     .eq('invoice_code', cleanInvoice)
                     .select()
                     .single();
-                if (data) {
+                if (error) {
+                    console.error('[OrderRepo] Error updateOrder:', error.message);
+                } else if (data) {
                     localOrders.set(cleanInvoice, data);
                     persistLocalOrders();
                     return data;
