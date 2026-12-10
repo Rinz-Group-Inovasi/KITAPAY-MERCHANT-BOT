@@ -5,6 +5,7 @@ const sessionRepo = require('../database/repositories/sessionRepo');
 const config = require('../../config');
 const { logActivity } = require('../utils/logger');
 const { resolveLidToPhone } = require('../utils/jidHelper');
+const { extractImageMessage } = require('../utils/mediaRelay');
 
 // Set untuk melacak ID pesan yang dikirim oleh bot sendiri agar tidak terjadi looping
 const botSentMessageIds = new Set();
@@ -72,10 +73,14 @@ class MessageRouter {
         if (this.debounceBuffers.has(debounceKey)) {
             const entry = this.debounceBuffers.get(debounceKey);
             clearTimeout(entry.timer);
-            entry.texts.push(msgInfo.text);
+            if (msgInfo.text) entry.texts.push(msgInfo.text);
+            const preservedImageRaw = entry.imageRawMessage || (msgInfo.hasImage ? msgInfo.imageRawMessage || msgInfo.rawMessage : null);
+            entry.imageRawMessage = preservedImageRaw;
             entry.msgInfo = {
                 ...msgInfo,
-                text: entry.texts.join('\n')
+                text: entry.texts.join('\n'),
+                hasImage: Boolean(preservedImageRaw),
+                imageRawMessage: preservedImageRaw
             };
 
             entry.timer = setTimeout(async () => {
@@ -84,6 +89,7 @@ class MessageRouter {
                     logActivity('ROUTING_TO_CUSTOMER_AI_FLOW_DEBOUNCED', {
                         customerPhone: entry.msgInfo.customerPhone,
                         combinedText: entry.msgInfo.text,
+                        hasImage: entry.msgInfo.hasImage,
                         messageCount: entry.texts.length
                     });
                     await customerFlow.handleMessage(merchantId, socket, entry.msgInfo);
@@ -92,13 +98,19 @@ class MessageRouter {
                 }
             }, this.debounceMs);
         } else {
+            const initialImageRaw = msgInfo.hasImage ? (msgInfo.imageRawMessage || msgInfo.rawMessage) : null;
             const entry = {
-                texts: [msgInfo.text],
-                msgInfo: { ...msgInfo },
+                texts: msgInfo.text ? [msgInfo.text] : [],
+                imageRawMessage: initialImageRaw,
+                msgInfo: {
+                    ...msgInfo,
+                    hasImage: Boolean(initialImageRaw),
+                    imageRawMessage: initialImageRaw
+                },
                 timer: setTimeout(async () => {
                     this.debounceBuffers.delete(debounceKey);
                     try {
-                        logActivity('ROUTING_TO_CUSTOMER_AI_FLOW', { text: entry.msgInfo.text });
+                        logActivity('ROUTING_TO_CUSTOMER_AI_FLOW', { text: entry.msgInfo.text, hasImage: entry.msgInfo.hasImage });
                         await customerFlow.handleMessage(merchantId, socket, entry.msgInfo);
                     } catch (err) {
                         logActivity('ERROR_HANDLE_MESSAGE', { error: err.message, stack: err.stack });
@@ -147,11 +159,12 @@ class MessageRouter {
 
         const isGroup = senderJid.endsWith('@g.us');
 
-        // Ambil isi teks pesan dengan ekstraktor lengkap
+        // Ambil isi teks pesan dengan ekstraktor lengkap dan deteksi lampiran gambar
         const text = extractMessageText(msg.message);
+        const hasImage = Boolean(extractImageMessage(msg.message));
 
-        // Jika tidak ada teks (misal stiker tanpa caption atau reaction), abaikan
-        if (!text) {
+        // Jika tidak ada teks dan bukan gambar (misal stiker tanpa caption atau reaction), abaikan
+        if (!text && !hasImage) {
             logActivity('IGNORE_NO_TEXT', { keys: Object.keys(msg.message) });
             return;
         }
@@ -271,6 +284,8 @@ class MessageRouter {
             rawSenderJid: senderJid,
             customerPhone: senderPhone,
             text,
+            hasImage,
+            imageRawMessage: hasImage ? msg : null,
             isFromMe,
             isMerchantAdmin,
             isGroup,

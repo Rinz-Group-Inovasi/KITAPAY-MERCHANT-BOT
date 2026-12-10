@@ -237,14 +237,30 @@ class LiveChatService {
 
         try {
             const messageRouter = require('../handlers/messageRouter');
-            const res = await socket.sendMessage(targetAdminJid, { text: relayToAdminText });
-            if (res?.key?.id && messageRouter.trackBotMessage) {
-                messageRouter.trackBotMessage(res.key.id);
+            if (msgInfo.hasImage && (msgInfo.imageRawMessage || msgInfo.rawMessage)) {
+                const { forwardImageToStandbyAdmins } = require('../utils/mediaRelay');
+                await forwardImageToStandbyAdmins({
+                    merchantId,
+                    socket,
+                    rawMessage: msgInfo.imageRawMessage || msgInfo.rawMessage,
+                    customerPhone: session.customerPhone,
+                    customerName: session.customerName,
+                    caption: text,
+                    contextLabel: 'Sesi Live Chat',
+                    targetAdminPhones: [session.adminPhone],
+                    trackBotMessage: messageRouter.trackBotMessage
+                });
+            } else {
+                const res = await socket.sendMessage(targetAdminJid, { text: relayToAdminText });
+                if (res?.key?.id && messageRouter.trackBotMessage) {
+                    messageRouter.trackBotMessage(res.key.id);
+                }
             }
             logActivity('LIVE_CHAT_RELAY_CUSTOMER_TO_ADMIN', {
                 sessionId: session.id,
                 fromCustomer: session.customerPhone,
                 toAdmin: session.adminPhone,
+                hasImage: Boolean(msgInfo.hasImage),
                 text
             });
         } catch (err) {
