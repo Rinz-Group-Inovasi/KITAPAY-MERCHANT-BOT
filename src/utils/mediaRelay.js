@@ -1,7 +1,20 @@
+const fs = require('fs');
+const path = require('path');
 const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 const adminRepo = require('../database/repositories/adminRepo');
 const sessionRepo = require('../database/repositories/sessionRepo');
+const { loadJson, saveJson } = require('../database/localStore');
 const { logActivity } = require('./logger');
+
+const PENDING_MEDIA_INDEX_FILE = 'pending_media_index.json';
+const PENDING_MEDIA_DIR = path.join(__dirname, '..', '..', 'data', 'pending_media');
+const PENDING_MEDIA_TTL_MS = 2 * 60 * 60 * 1000; // 2 jam
+
+function ensurePendingMediaDir() {
+    if (!fs.existsSync(PENDING_MEDIA_DIR)) {
+        fs.mkdirSync(PENDING_MEDIA_DIR, { recursive: true });
+    }
+}
 
 // > Buka Wrapper Pesan WhatsApp (Ephemeral, ViewOnce, DocumentWithCaption)
 function unwrapMessage(message) {
@@ -126,10 +139,129 @@ async function forwardImageToStandbyAdmins({
     return { sentCount, hasBuffer: Boolean(imageBuffer) };
 }
 
+// > Simpan Gambar Pelanggan Sementara Sampai Pembayaran Berstatus Lunas (PAID)
+async function savePendingCustomerImage({ merchantId, customerPhone, socket, rawMessage, caption = '' }) {
+    if (!socket || !rawMessage) return { saved: false };
+    const cleanPhone = String(customerPhone || '').replace(/\D/g, '');
+    if (!cleanPhone) return { saved: false };
+
+    const imageBuffer = await downloadImageBuffer(socket, rawMessage);
+    if (!imageBuffer) return { saved: false };
+
+    ensurePendingMediaDir();
+    const key = `${merchantId}:${cleanPhone}`;
+    const index = loadJson(PENDING_MEDIA_INDEX_FILE, {});
+    const now = Date.now();
+    const existing = Array.isArray(index[key])
+        ? index[key].filter(item => item && (now - Number(item.createdAt || 0)) < PENDING_MEDIA_TTL_MS)
+        : [];
+
+    const fileName = `${merchantId.slice(0, 8)}_${cleanPhone}_${now}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+    const filePath = path.join(PENDING_MEDIA_DIR, fileName);
+    fs.writeFileSync(filePath, imageBuffer);
+
+    existing.push({
+        filePath,
+        caption: String(caption || '').trim(),
+        createdAt: now
+    });
+
+    // Simpan maksimal 5 gambar terbaru per pelanggan
+    const trimmed = existing.slice(-5);
+    index[key] = trimmed;
+    saveJson(PENDING_MEDIA_INDEX_FILE, index);
+
+    logActivity('IMAGE_QUEUED_UNTIL_PAID', {
+        merchantId,
+        customerPhone: cleanPhone,
+        queuedCount: trimmed.length,
+        hasCaption: Boolean(caption)
+    });
+
+    return { saved: true, queuedCount: trimmed.length };
+}
+
+// > Kirim Gambar Pelanggan yang Tersimpan ke Admin Siaga Setelah Pembayaran Lunas (PAID)
+async function consumeAndSendPendingImages({
+    merchantId,
+    customerPhone,
+    invoiceCode,
+    productSummary = '',
+    customerName = 'Pelanggan',
+    notes = '',
+    sendFn = null
+}) {
+    const cleanPhone = String(customerPhone || '').replace(/\D/g, '');
+    if (!cleanPhone) return { sentCount: 0 };
+
+    const key = `${merchantId}:${cleanPhone}`;
+    const index = loadJson(PENDING_MEDIA_INDEX_FILE, {});
+    const now = Date.now();
+    const items = Array.isArray(index[key])
+        ? index[key].filter(item => item && (now - Number(item.createdAt || 0)) < PENDING_MEDIA_TTL_MS)
+        : [];
+
+    if (items.length === 0) return { sentCount: 0 };
+
+    const targets = await getStandbyAdminPhones(merchantId);
+    if (targets.length === 0 || typeof sendFn !== 'function') return { sentCount: 0 };
+
+    let sentCount = 0;
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (!item.filePath || !fs.existsSync(item.filePath)) continue;
+
+        let buffer = null;
+        try {
+            buffer = fs.readFileSync(item.filePath);
+        } catch {
+            continue;
+        }
+
+        const captionText =
+            `🖼️ *LAMPIRAN GAMBAR PESANAN LUNAS (${i + 1}/${items.length})*\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `• *No. Invoice* : *${invoiceCode}*\n` +
+            `• *Produk*      : ${productSummary || '-'}\n` +
+            `• *Pelanggan*   : ${customerName || 'Pelanggan'} (+${cleanPhone})\n` +
+            `• *Caption*     : ${item.caption || notes || '_Tanpa teks_'}\n` +
+            `• *Chat*        : https://wa.me/${cleanPhone}`;
+
+        for (const adminPhone of targets) {
+            try {
+                await sendFn(merchantId, adminPhone, { image: buffer, caption: captionText });
+                sentCount++;
+            } catch (err) {
+                console.warn(`[MediaRelay] Gagal kirim gambar lunas ke admin +${adminPhone}:`, err.message);
+            }
+        }
+
+        try {
+            fs.unlinkSync(item.filePath);
+        } catch {}
+    }
+
+    delete index[key];
+    saveJson(PENDING_MEDIA_INDEX_FILE, index);
+
+    logActivity('PAID_IMAGES_SENT_TO_STANDBY_ADMIN', {
+        merchantId,
+        invoiceCode,
+        customerPhone: cleanPhone,
+        imageCount: items.length,
+        sentCount
+    });
+
+    return { sentCount };
+}
+
 module.exports = {
     unwrapMessage,
     extractImageMessage,
     downloadImageBuffer,
     getStandbyAdminPhones,
-    forwardImageToStandbyAdmins
+    forwardImageToStandbyAdmins,
+    savePendingCustomerImage,
+    consumeAndSendPendingImages
 };
+

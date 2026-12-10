@@ -6,7 +6,7 @@ const sessionRepo = require('../database/repositories/sessionRepo');
 const sessionManager = require('../core/sessionManager');
 const aiAgentService = require('../services/aiAgentService');
 const { extractCustomerNameAndDetails, detectNameRevision } = require('../utils/customerParser');
-const { forwardImageToStandbyAdmins } = require('../utils/mediaRelay');
+const { savePendingCustomerImage } = require('../utils/mediaRelay');
 
 function formatRupiah(val) {
     return new Intl.NumberFormat('id-ID', {
@@ -131,41 +131,25 @@ class CustomerFlow {
             }
         }
 
-        // 1.5 Deteksi Gambar dari Pelanggan & Teruskan Langsung ke Admin yang Siaga
+        // 1.5 Deteksi Gambar dari Pelanggan: Simpan Sementara dan Kirim ke Admin Baru Setelah Pembayaran Lunas (PAID)
         const hasImage = Boolean(msgInfo.hasImage && (msgInfo.imageRawMessage || msgInfo.rawMessage));
         if (hasImage && !msgInfo.isGroup) {
-            const tempData = chatState.temp_data || {};
-            const contextLabel =
-                currentStep === 'AWAITING_SERVICE_NOTES'
-                    ? `Instruksi Jasa: ${tempData.productName || 'Pesanan'} (a.n. ${tempData.customerName || 'Pelanggan'})`
-                    : currentStep === 'AWAITING_PHYSICAL_ADDRESS'
-                        ? `Detail Pengiriman: ${tempData.productName || 'Pesanan'} (a.n. ${tempData.customerName || 'Pelanggan'})`
-                        : currentStep === 'AWAITING_DIGITAL_NOTES'
-                            ? `Catatan Produk Digital: ${tempData.productName || 'Pesanan'} (a.n. ${tempData.customerName || 'Pelanggan'})`
-                            : currentStep === 'AWAITING_CUSTOMER_NAME'
-                                ? `Pesanan: ${tempData.productName || 'Produk'}`
-                                : 'Chat Pelanggan';
-
-            const messageRouter = require('./messageRouter');
-            await forwardImageToStandbyAdmins({
+            await savePendingCustomerImage({
                 merchantId,
+                customerPhone,
                 socket,
                 rawMessage: msgInfo.imageRawMessage || msgInfo.rawMessage,
-                customerPhone,
-                customerName: tempData.customerName || 'Pelanggan',
-                caption: cleanText,
-                contextLabel,
-                trackBotMessage: messageRouter.trackBotMessage
+                caption: cleanText
             });
 
-            // Jika gambar dikirim tanpa teks di luar step input catatan/alamat, langsung konfirmasi ke pelanggan
+            // Jika gambar dikirim tanpa teks di luar step input catatan/alamat, beri konfirmasi penyimpanan
             const isAwaitingNotesStep =
                 currentStep === 'AWAITING_PHYSICAL_ADDRESS' ||
                 currentStep === 'AWAITING_SERVICE_NOTES' ||
                 currentStep === 'AWAITING_DIGITAL_NOTES';
             if (!cleanText && !isAwaitingNotesStep) {
                 return await this.sendMessage(merchantId, socket, senderJid, {
-                    text: '🖼️ Gambar sudah kami terima dan langsung diteruskan ke admin yang siaga ya Kak! 😊\nJika ada catatan tambahan atau ingin pesan produk, silakan ketik saja ya Kak.'
+                    text: '🖼️ Gambar sudah kami simpan untuk pesanan Anda ya Kak! 😊\nGambar akan otomatis dikirimkan ke admin setelah pembayaran selesai. Silakan lanjutkan pemesanan atau ketik catatan tambahannya.'
                 });
             }
         }

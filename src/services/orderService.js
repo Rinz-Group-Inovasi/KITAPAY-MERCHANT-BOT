@@ -213,43 +213,63 @@ class OrderService {
     }
 
     /**
-     * Mengirim notifikasi pembayaran lunas (siap proses/kirim) ke WhatsApp Owner
+     * Mengirim notifikasi pembayaran lunas (siap proses/kirim) ke WhatsApp Owner & Admin Siaga
      */
     async notifyOwnerPaymentSuccess(merchantId, order) {
         try {
+            const { getStandbyAdminPhones, consumeAndSendPendingImages } = require('../utils/mediaRelay');
+            const standbyPhones = await getStandbyAdminPhones(merchantId);
             const ownerPhone = await this.getOwnerDestinationNumber(merchantId);
-            if (!ownerPhone) return;
+            const targets = Array.from(new Set([...(standbyPhones || []), ...(ownerPhone ? [ownerPhone] : [])].filter(Boolean)));
+            if (targets.length === 0) return;
 
             const firstItem = order.items[0];
             const isPhysical = firstItem?.type === 'physical';
+            const isDigital = firstItem?.type === 'digital';
             const formattedTotal = formatRupiah(order.total_amount);
             const cleanCustPhone = order.customer_phone.replace(/\D/g, '');
             const waLink = `https://wa.me/${cleanCustPhone}`;
+            const orderDetailText = (isPhysical ? order.shipping_address : (order.order_notes || order.shipping_address)) || 'Tidak ada alamat/catatan';
+            const detailLabel = isPhysical ? 'Alamat Pengiriman' : isDigital ? 'Catatan / Email Akun' : 'Kebutuhan Jasa';
 
-            const alertMsg = `🎉 *PEMBAYARAN LUNAS: PESANAN ${isPhysical ? 'FISIK' : 'JASA'} SIAP DIPROSES!*\n` +
+            const alertMsg = `🎉 *PEMBAYARAN LUNAS: PESANAN ${isPhysical ? 'FISIK' : isDigital ? 'DIGITAL' : 'JASA'} SIAP DIPROSES!*\n` +
                 `━━━━━━━━━━━━━━━━━━━━\n` +
                 `Pembayaran QRIS telah terverifikasi otomatis:\n\n` +
                 `• *No. Invoice* : *${order.invoice_code}*\n` +
                 `• *Status*      : ✅ *LUNAS*\n` +
                 `• *Produk*      : *${order.items.map(i => `${i.qty}x ${i.name}`).join(', ')}*\n` +
                 `• *Total Lunas* : *${formattedTotal}*\n` +
-                `• *Tipe*        : ${isPhysical ? '📦 Produk Fisik (Kirim Kurir)' : '🛠️ Layanan / Jasa'}\n\n` +
+                `• *Tipe*        : ${isPhysical ? '📦 Produk Fisik (Kirim Kurir)' : isDigital ? '⚡ Produk Digital' : '🛠️ Layanan / Jasa'}\n\n` +
                 `👤 *Data Pembeli:*\n` +
                 `• Nama         : ${order.customer_name || 'Pelanggan'}\n` +
                 `• No. WhatsApp : +${cleanCustPhone}\n` +
                 `• Chat Pembeli : ${waLink}\n\n` +
-                `📍 *Detail ${isPhysical ? 'Alamat Pengiriman' : 'Kebutuhan Jasa'}:*\n` +
-                `_${order.shipping_address || 'Tidak ada alamat/catatan'}_\n` +
+                `📍 *Detail ${detailLabel}:*\n` +
+                `_${orderDetailText}_\n` +
                 `━━━━━━━━━━━━━━━━━━━━\n` +
                 `🚀 *Tindakan Penjual:*\n` +
                 `${isPhysical
                     ? '1. Klik link chat di atas untuk mengonfirmasi pesanan ke pembeli.\n2. Segera siapkan & kemas paket untuk diserahkan ke kurir.\n3. Berikan nomor resi pelacakan ke pembeli.'
                     : '1. Klik link chat di atas untuk menghubungi pembeli langsung.\n2. Lakukan koordinasi pengerjaan / penyerahan hasil jasa.'}`;
 
-            await sessionManager.sendMessage(merchantId, ownerPhone, { text: alertMsg });
-            console.log(`[OrderService] Notifikasi lunas terkirim ke owner: +${ownerPhone}`);
+            for (const targetPhone of targets) {
+                await sessionManager.sendMessage(merchantId, targetPhone, { text: alertMsg }).catch(() => {});
+            }
+
+            // > Kirim Gambar Pesanan yang Disimpan Pelanggan Saat Proses Order ke Admin Siaga Setelah Lunas
+            await consumeAndSendPendingImages({
+                merchantId,
+                customerPhone: order.customer_phone,
+                invoiceCode: order.invoice_code,
+                productSummary: order.items.map(i => `${i.qty}x ${i.name}`).join(', '),
+                customerName: order.customer_name || 'Pelanggan',
+                notes: orderDetailText,
+                sendFn: (mId, phone, payload) => sessionManager.sendMessage(mId, phone, payload)
+            });
+
+            console.log(`[OrderService] Notifikasi lunas terkirim ke admin siaga: ${targets.map(p => '+' + p).join(', ')}`);
         } catch (err) {
-            console.warn(`[OrderService] Gagal kirim alert lunas ke owner:`, err.message);
+            console.warn(`[OrderService] Gagal kirim alert lunas ke admin:`, err.message);
         }
     }
 
